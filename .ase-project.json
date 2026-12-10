@@ -1,0 +1,89 @@
+{
+  "name": "HUMAN",
+  "version": "1.0.0",
+  "description": "One-paragraph description of what this project does and who it serves.",
+  "tech_stack": [
+    "Next.js 15 (App Router)",
+    "TypeScript 5.5",
+    "PostgreSQL 16 via Drizzle ORM",
+    "Tailwind CSS v4",
+    "Vercel"
+  ],
+  "conventions": [
+    "Use named exports; default exports only where Next.js requires them (page, layout, loading, error, not-found, template)",
+    "Database queries live exclusively in src/lib/db/*.ts",
+    "API routes use Route Handlers under src/app/api/**/route.ts",
+    "Zod schemas validate all external input",
+    "Enforce the Mandatory Elite Brutal Engineering Communication Law: direct, blunt, zero-fluff responses with production-grade systems engineering rigor and top-tier implementations."
+  ],
+  "architecture_patterns": [
+    "Server Components for data fetching; Client Components only for interactivity",
+    "Repository pattern for database access",
+    "Feature-based folders under src/features"
+  ],
+  "file_structure": {
+    "src/app": "Next.js App Router pages and layouts",
+    "src/features": "Feature modules with co-located components, hooks, and types",
+    "src/lib": "Shared utilities, database client, auth helpers",
+    "src/components/ui": "Reusable UI primitives",
+    "tests": "Test files mirroring src/"
+  },
+  "testing_strategy": {
+    "framework": "Vitest + React Testing Library",
+    "coverage_target": "80%",
+    "patterns": [
+      "Unit tests for utility functions",
+      "Integration tests for API routes",
+      "Component tests for interactive UI"
+    ]
+  },
+  "deployment": {
+    "platform": "Vercel",
+    "branch_strategy": "main -> production, dev -> preview",
+    "environments": [
+      "development",
+      "staging",
+      "production"
+    ]
+  },
+  "sprint_focus": "Build the onboarding flow with email verification and profile setup.",
+  "sprint_skills": [
+    "security-and-hardening",
+    "api-and-interface-design",
+    "test-driven-development"
+  ],
+  "never_do": [
+    "Never fetch initial page data in useEffect; use Server Components",
+    "Never commit secrets; use untracked env files or the platform secret store",
+    "Never use inline styles; use Tailwind classes",
+    "Never use the `any` type; use explicit types or narrow `unknown`",
+    "Never put database queries in React components",
+    "Never commit or push without a clean secret scan (gitleaks protect --staged)",
+    "Never use sycophantic, apologetic, or conversational filler ('Certainly!', 'I\\'d be glad to help', 'Apologies for the oversight') — be brutally direct and technically surgical",
+    "Never provide toy solutions, pseudocode, or half-baked implementations with missing error handling or TODO comments — every solution must be elite-tier, hardened, and production-ready"
+  ],
+  "preferred_patterns": [
+    "Zod for all schema validation",
+    "Drizzle ORM for all database access",
+    "Server Actions for mutations",
+    "next/image for all images",
+    "Keep responses concise and high-signal; no unsolicited recaps",
+    "Provide elite-tier, hardened systems-level implementations with explicit boundary typing, deterministic resource cleanup, and full error handling"
+  ],
+  "agent_skills": {
+    "directory": "../../skiils/skills",
+    "default_skills": [
+      "using-agent-skills",
+      "context-engineering",
+      "secret-guard"
+    ],
+    "mandatory_skills": {
+      "api": "contract-first-api",
+      "auth": "security-and-hardening",
+      "frontend/ui": "anti-vibe-design",
+      "architecture": "adr-architecture",
+      "secrets": "secret-guard"
+    },
+    "session_reporting_preference": true
+  }
+}

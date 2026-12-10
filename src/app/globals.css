@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #111318;
+  --bg-surface: #191D26;
+  --bg-elevated: #222734;
+  --text-primary: #E6E2D8;
+  --text-secondary: #9BA3B4;
+  --accent-cognitive: #6B9BD2;
+  --accent-limbic: #D97757;
+  --accent-somatic: #6BA38F;
+  --accent-insight: #D4A853;
+  --border-subtle: rgba(230, 226, 216, 0.08);
+  --border-hover: rgba(230, 226, 216, 0.16);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="daylight"] {
+  --bg-canvas: #F6F3EC;
+  --bg-surface: #EFECE4;
+  --bg-elevated: #E5E0D5;
+  --text-primary: #1C1E24;
+  --text-secondary: #5A6070;
+  --accent-cognitive: #3E72AF;
+  --accent-limbic: #C25A3A;
+  --accent-somatic: #47816D;
+  --accent-insight: #A97C24;
+  --border-subtle: rgba(28, 30, 36, 0.09);
+  --border-hover: rgba(28, 30, 36, 0.18);
+  --shadow-card: 0 6px 24px rgba(28, 30, 36, 0.07);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-cognitive: var(--accent-cognitive);
+  --color-limbic: var(--accent-limbic);
+  --color-somatic: var(--accent-somatic);
+  --color-insight: var(--accent-insight);
+  --color-subtle: var(--border-subtle);
+  --font-narrative: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 380ms cubic-bezier(0.22, 1, 0.36, 1), color 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reading ergonomics: narrative prose container */
+.prose-ergonomic {
+  max-width: 65ch;
+  line-height: 1.75;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 3px;
+}
+
+/* React Flow theme integration */
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+
+.react-flow__controls button {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--bg-elevated) !important;
+}
