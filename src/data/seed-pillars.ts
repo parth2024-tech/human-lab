@@ -258,4 +258,24 @@ export const SEED_CONNECTIONS: LessonConnection[] = [
     targetLessonId: "lesson-oxytocin-us-vs-them",
     relationType: "TRIGGERS",
   },
+  {
+    sourceLessonId: "lesson-interview-mind-blank",
+    targetLessonId: "lesson-heart-races-before-speak",
+    relationType: "TRIGGERS",
+  },
+  {
+    sourceLessonId: "lesson-interview-peak-end",
+    targetLessonId: "lesson-system1-system2",
+    relationType: "TRIGGERS",
+  },
+  {
+    sourceLessonId: "lesson-interview-reading-interviewer",
+    targetLessonId: "lesson-body-language-myths",
+    relationType: "CONTRASTS_WITH",
+  },
+  {
+    sourceLessonId: "lesson-interview-framing-anchor",
+    targetLessonId: "lesson-strategic-silence",
+    relationType: "REGULATED_BY",
+  },
 ];
