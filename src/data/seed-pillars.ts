@@ -278,4 +278,24 @@ export const SEED_CONNECTIONS: LessonConnection[] = [
     targetLessonId: "lesson-strategic-silence",
     relationType: "REGULATED_BY",
   },
+  {
+    sourceLessonId: "lesson-gut-brain-enteric-axis",
+    targetLessonId: "lesson-heart-races-before-speak",
+    relationType: "TRIGGERS",
+  },
+  {
+    sourceLessonId: "lesson-active-listening-perception-check",
+    targetLessonId: "lesson-anxious-avoidant-loops",
+    relationType: "REGULATED_BY",
+  },
+  {
+    sourceLessonId: "lesson-strawman-false-dilemma",
+    targetLessonId: "lesson-system1-system2",
+    relationType: "CONTRASTS_WITH",
+  },
+  {
+    sourceLessonId: "lesson-star-story-memory-science",
+    targetLessonId: "lesson-interview-framing-anchor",
+    relationType: "TRIGGERS",
+  },
 ];

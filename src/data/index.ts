@@ -7,6 +7,7 @@ import { BARRETT_SAPOLSKY_LESSONS } from "./seed-lessons-barrett-sapolsky";
 import { POWER_FLAGSHIP_LESSONS } from "./seed-lessons-power";
 import { BOOK_STORY_LESSONS } from "./seed-lessons-books-stories";
 import { INTERVIEW_POV_LESSONS } from "./seed-lessons-interviews";
+import { QUALITY_BOOK_LESSONS } from "./seed-lessons-quality-books";
 import { SEED_BODY_CASCADES } from "./seed-cascades";
 import { EXTRA_BODY_CASCADES } from "./seed-cascades-extra";
 import { RELATABLE_BODY_CASCADES } from "./seed-cascades-relatable";
@@ -22,6 +23,7 @@ export const ALL_SEED_LESSONS: Lesson[] = [
   ...POWER_FLAGSHIP_LESSONS,
   ...BOOK_STORY_LESSONS,
   ...INTERVIEW_POV_LESSONS,
+  ...QUALITY_BOOK_LESSONS,
 ];
 
 export const ALL_BODY_CASCADES = [
