@@ -464,7 +464,7 @@ export function LessonEngine({
               Stage 3 · On-Demand Depth Drawers
             </span>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex w-full gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
               {(
                 [
                   { id: "hood", label: "Under the Hood", icon: Microscope },
@@ -480,7 +480,7 @@ export function LessonEngine({
                     type="button"
                     onClick={() => setActiveDepthTab(tab.id)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                      "inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer min-h-[40px]",
                       active
                         ? "border-[var(--accent-cognitive)]/40 bg-[var(--accent-cognitive)]/15 text-[var(--text-primary)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

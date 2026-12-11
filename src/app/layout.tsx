@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Newsreader,
   Plus_Jakarta_Sans,
@@ -26,6 +26,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: "Human Lab — Neuro-Ergonomic Psychology & Behavior Platform",
   description:
@@ -46,7 +52,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
         <LearningProvider>
           <TopNav />
-          <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <main className="mx-auto max-w-6xl px-3.5 py-5 sm:px-6 sm:py-10">
             {children}
           </main>
         </LearningProvider>

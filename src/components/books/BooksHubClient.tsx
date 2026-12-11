@@ -112,7 +112,7 @@ export function BooksHubClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
+        <div className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:w-auto">
           {(
             [
               { id: "books", label: "Book Hubs", icon: BookOpen },
@@ -128,7 +128,7 @@ export function BooksHubClient({
                 type="button"
                 onClick={() => setActiveTab(t.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium transition-colors cursor-pointer min-h-[38px]",
                   activeTab === t.id
                     ? "bg-[var(--bg-elevated)] text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
