@@ -35,6 +35,7 @@ import {
   getLessonResearcherCards,
   getLessonExpertDebate,
 } from "@/lib/utils";
+import { extractGlossaryTerms } from "@/lib/glossary";
 import type { VerifiedCitation } from "@/lib/citations";
 import { VisualExperimentCard } from "@/components/lessons/VisualExperimentCard";
 import { BrainIllusionWidget } from "@/components/lessons/BrainIllusionWidget";
@@ -163,6 +164,9 @@ export function LessonEngine({
   const illusion = getLessonIllusion(lesson);
   const researcherCards = getLessonResearcherCards(lesson);
   const expertDebate = getLessonExpertDebate(lesson);
+  const glossaryTerms = extractGlossaryTerms(
+    `${lesson.coreExplanation.psychologicalMechanism.summary} ${lesson.coreExplanation.biologicalTrigger.summary} ${lesson.coreExplanation.biologicalTrigger.circuit} ${lesson.coreExplanation.biologicalTrigger.neurotransmitters.join(" ")}`
+  );
   const isBookmarked = Boolean(savedProgress?.isBookmarked);
 
   const selectedHookObj = lesson.storyStage.options.find(
@@ -407,6 +411,29 @@ export function LessonEngine({
               </div>
             </div>
           </div>
+
+          {glossaryTerms.length > 0 && (
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-somatic)]">
+                Plain-English Word Decoder
+              </div>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {glossaryTerms.map((g) => (
+                  <div
+                    key={g.term}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3 space-y-0.5"
+                  >
+                    <div className="font-mono text-xs font-semibold text-[var(--accent-cognitive)]">
+                      {g.term}
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {g.meaning}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {illusion && <BrainIllusionWidget illusion={illusion} />}
 
