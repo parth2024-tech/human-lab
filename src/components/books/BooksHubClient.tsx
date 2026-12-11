@@ -8,11 +8,13 @@ import {
   GitMerge,
   RotateCw,
   Layers,
+  Route,
 } from "lucide-react";
 import type {
   BookHub,
   CrossBookBridge,
   Lesson,
+  LessonConnection,
 } from "@/types/psychology";
 import { useLearning } from "@/components/providers/LearningProvider";
 import { cn } from "@/lib/utils";
@@ -21,19 +23,61 @@ interface BooksHubClientProps {
   books: BookHub[];
   bridges: CrossBookBridge[];
   lessons: Lesson[];
+  connections: LessonConnection[];
+}
+
+function findShortestPathBFS(
+  startId: string,
+  targetId: string,
+  connections: LessonConnection[]
+): string[] {
+  if (!startId || !targetId) return [];
+  if (startId === targetId) return [startId];
+  const adj = new Map<string, string[]>();
+  for (const c of connections) {
+    if (!adj.has(c.sourceLessonId)) adj.set(c.sourceLessonId, []);
+    if (!adj.has(c.targetLessonId)) adj.set(c.targetLessonId, []);
+    adj.get(c.sourceLessonId)!.push(c.targetLessonId);
+    adj.get(c.targetLessonId)!.push(c.sourceLessonId);
+  }
+  const queue: string[][] = [[startId]];
+  const visited = new Set<string>([startId]);
+  while (queue.length > 0) {
+    const path = queue.shift()!;
+    const last = path[path.length - 1]!;
+    for (const neighbor of adj.get(last) ?? []) {
+      if (neighbor === targetId) return [...path, neighbor];
+      if (!visited.has(neighbor)) {
+        visited.add(neighbor);
+        queue.push([...path, neighbor]);
+      }
+    }
+  }
+  return [];
 }
 
 export function BooksHubClient({
   books,
   bridges,
   lessons,
+  connections,
 }: BooksHubClientProps) {
   const { progressMap, spacedCards, rateSpacedCard, hydrated } = useLearning();
-  const [activeTab, setActiveTab] = useState<"books" | "bridges" | "recall">(
-    "books"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "books" | "bridges" | "recall" | "paths"
+  >("books");
   const [deckIdx, setDeckIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [pathStartId, setPathStartId] = useState(lessons[0]?.id ?? "");
+  const [pathTargetId, setPathTargetId] = useState(
+    lessons[4]?.id ?? lessons[1]?.id ?? ""
+  );
+  const [activePath, setActivePath] = useState<string[]>([]);
+
+  const lessonById = useMemo(
+    () => new Map(lessons.map((l) => [l.id, l])),
+    [lessons]
+  );
 
   const exploredLessons = useMemo(() => {
     if (!hydrated) return lessons.slice(0, 4);
@@ -73,7 +117,8 @@ export function BooksHubClient({
             [
               { id: "books", label: "Book Hubs", icon: BookOpen },
               { id: "bridges", label: "Connect Two Books", icon: GitMerge },
-              { id: "recall", label: "Spaced Recall Deck", icon: Layers },
+              { id: "paths", label: "Topic Paths", icon: Route },
+              { id: "recall", label: "Spaced Recall", icon: Layers },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -179,6 +224,77 @@ export function BooksHubClient({
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* TAB 4: TOPIC PATHS (moved from Neural Map) */}
+      {activeTab === "paths" && (
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+              Topic Path Finder
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Pick any two topics to see the shortest chain of how one triggers
+              or regulates the other.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              value={pathStartId}
+              onChange={(e) => setPathStartId(e.target.value)}
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)] sm:w-auto sm:max-w-[260px]"
+            >
+              {lessons.map((l) => (
+                <option key={l.id} value={l.id}>
+                  Start: {l.title}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={pathTargetId}
+              onChange={(e) => setPathTargetId(e.target.value)}
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)] sm:w-auto sm:max-w-[260px]"
+            >
+              {lessons.map((l) => (
+                <option key={l.id} value={l.id}>
+                  Target: {l.title}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() =>
+                setActivePath(
+                  findShortestPathBFS(pathStartId, pathTargetId, connections)
+                )
+              }
+              className="rounded-lg bg-[var(--accent-cognitive)] px-4 py-2 text-xs font-semibold text-[#111318] hover:opacity-90 cursor-pointer"
+            >
+              Find Chain
+            </button>
+          </div>
+
+          {activePath.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--border-subtle)] text-xs">
+              {activePath.map((id, i) => (
+                <React.Fragment key={id}>
+                  <Link
+                    href={`/lessons/${lessonById.get(id)?.slug ?? ""}`}
+                    className="rounded-md bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--text-primary)] hover:text-[var(--accent-cognitive)]"
+                  >
+                    {lessonById.get(id)?.title}
+                  </Link>
+                  {i < activePath.length - 1 && (
+                    <ArrowRight className="h-3.5 w-3.5 text-[var(--accent-insight)]" />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

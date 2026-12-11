@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   Brain,
   Activity,
-  Network,
   FileUp,
   Skull,
   BookOpen,
@@ -19,7 +18,6 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/", label: "Library", icon: Brain },
   { href: "/body-cascade", label: "Mind-Body", icon: Activity },
-  { href: "/explore-map", label: "Neural Map", icon: Network },
   { href: "/books", label: "Books", icon: BookOpen },
   { href: "/myth-graveyard", label: "Myths", icon: Skull },
   { href: "/studio", label: "Studio", icon: FileUp },
